@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "search_open_tasks",
+  "name": "Open Task Search",
+  "version": "1.0.0",
+  "entry": "plugin.main:Plugin",
+  "publisher": "Yanxu Story",
+  "description": "Turn @task / @tasks search into a vault-wide list of unchecked tasks.",
+  "permissions": ["notes:read", "log"],
+  "python": ">=3.11",
+  "marketplace": {
+    "categories": ["writing", "productivity"],
+    "license": "MIT",
+    "min_app_version": "0.6.3",
+    "official": true,
+    "summary": "Find every open checkbox in the vault from the search box."
+  }
+}
