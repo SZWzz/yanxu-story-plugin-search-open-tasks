@@ -1,18 +1,79 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "search_open_tasks",
   "name": "Open Task Search",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "plugin.main:Plugin",
   "publisher": "Yanxu Story",
-  "description": "Turn @task / @tasks search into a vault-wide list of unchecked tasks.",
-  "permissions": ["notes:read", "log"],
+  "description": "Search @task / @tasks with due, priority, tag and person filters; list tasks for the Agent.",
+  "permissions": [
+    "notes:read",
+    "log",
+    "agent:tools"
+  ],
   "python": ">=3.11",
   "marketplace": {
-    "categories": ["writing", "productivity"],
+    "categories": [
+      "writing",
+      "productivity"
+    ],
     "license": "MIT",
     "min_app_version": "0.6.3",
     "official": true,
     "summary": "Find every open checkbox in the vault from the search box."
+  },
+  "contributes": {
+    "tools": [
+      {
+        "name": "list_tasks",
+        "title": "List open tasks",
+        "description": "List vault open tasks with optional due/tag/priority/person filters.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "due": {
+              "type": "string"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "priority": {
+              "type": "string"
+            },
+            "people": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "access": "read",
+        "risk": "low",
+        "timeout_seconds": 10
+      },
+      {
+        "name": "task_summary",
+        "title": "Task summary",
+        "description": "Count open tasks by due window and priority.",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "access": "read",
+        "risk": "low",
+        "timeout_seconds": 10
+      }
+    ]
   }
 }
